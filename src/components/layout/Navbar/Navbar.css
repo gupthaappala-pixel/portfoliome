@@ -1,0 +1,38 @@
+/* Navbar stylesheet */
+.navbar-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  z-index: 50;
+  transition: padding 0.25s ease;
+}
+
+.navbar-scrolled-floating {
+  padding-top: 10px;
+}
+
+.navbar-transparent {
+  background-color: transparent;
+}
+
+html.light .navbar-root nav {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.light .navbar-root nav button:not([aria-current="page"]) {
+  color: #475569 !important;
+}
+
+html.light .navbar-root nav button[aria-current="page"] {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #0f172a !important;
+}
+
+html.light .navbar-scrolled-floating > div {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: #cbd5e1 !important;
+}
