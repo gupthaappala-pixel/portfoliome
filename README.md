@@ -1,8 +1,8 @@
-# 🚇 The Lohith Line: A Lohith Venkata Guptha's Portfolio
+# 🪐 The Lohith Voyage: A Lohith Venkata Guptha's Portfolio
 
-My developer portfolio is a 3D metro ride. You board a train and ride through a tunnel. Each station is one part of my story: who I am, my skills, where I've worked, what I've built, where I studied, and how to reach me.
+My developer portfolio is a 3D space flight. You launch from mission control and fly past six planets. Each planet is one part of my story: who I am, my skills, where I've worked, what I've built, where I studied, and how to reach me.
 
-Built with **React**, **Three.js** (through React Three Fiber) and **Vite**.
+Built with **React**, **Three.js** (through React Three Fiber) and **Vite**. Everything in space — planets, rings, moons, stations, nebulae and signs — is drawn in code, with no image or model files.
 
 ## 🌐 Live Demo
 
@@ -12,43 +12,44 @@ Built with **React**, **Three.js** (through React Three Fiber) and **Vite**.
 
 # 🚀 How it works
 
-1. **Departures board.** A split-flap board lists every stop on the line. Press **Board the train** to start.
-2. **The ride.** Scroll, swipe or use the arrow keys to ride the train through the tunnel. The line map at the bottom shows where you are, and you can click any stop to go straight there.
-3. **Stations.** When the train pulls in, press **Enter** or click the station sign to get off. A panel opens with that section's content. Press **Esc** to get back on the train.
+1. **Mission control.** A launch console lists the flight plan. Press **Launch**, watch the 3-2-1 countdown, and jump to hyperspace. You can also click any planet in the flight plan to launch straight to it.
+2. **The flight.** Scroll, swipe or use the arrow keys to fly. The star chart at the bottom shows where you are, and you can click any planet to warp there.
+3. **Orbit.** When you reach a planet, press **Enter** or click its sign to go into orbit. A panel opens with that section's content. Press **Esc** to get back to the ship.
 
-| Stop | Station | Section |
-|------|---------|---------|
-| L01 | Origin Central | About me |
-| L02 | Stack Junction | Skills & tooling |
-| L03 | Career Quay | Work experience |
-| L04 | Works Yard | Projects |
-| L05 | Campus Square | Education & certificates |
-| L06 | Terminus | Contact |
+| Code | Planet | Section | What orbits it |
+|------|--------|---------|----------------|
+| P-01 | Origin | About me | Clouds and a moon |
+| P-02 | Stack Major | Skills & tooling | A ring with a glowing point for every skill |
+| P-03 | Career Prime | Work experience | A space station with one module per job |
+| P-04 | The Forge | Projects | One satellite per project |
+| P-05 | Academia | Education & certificates | A moon per degree and a crystal per certificate |
+| P-06 | Beacon | Contact | Pulsing signal rings |
 
 ### Controls
 
 | Action | Keys / gesture |
 |--------|----------------|
-| Ride forward / back | Scroll, swipe, `↑` `↓`, `W` `S`, `Space`, `PageUp` / `PageDown` (hold `Shift` for bigger steps) |
-| Get off at a station | `Enter` or click the station sign |
-| Get back on the train | `Esc` or **Back on board** |
-| Previous / next station | `Alt + ←` / `Alt + →` |
-| Jump to any station | Click it on the line map |
+| Fly forward / back | Scroll, swipe, `↑` `↓`, `W` `S`, `Space`, `PageUp` / `PageDown` (hold `Shift` for bigger steps) |
+| Go into orbit | `Enter` or click the planet's sign |
+| Back to the ship | `Esc` or **Back to ship** |
+| Previous / next planet | `Alt + ←` / `Alt + →` |
+| Warp to any planet | Click it on the star chart |
 
 ---
 
 # ✨ Features
 
-- **Interactive 3D world.** A tunnel, six station halls with posters built from my real data, and a camera that sways with the train's speed.
-- **Day / night mode.** The sun/moon button switches between a dusky night tunnel and a bright, sunlit station. Your choice is remembered.
-- **Sunset pastel design.** Peach-cream signs, coral highlights and a pastel colour for each station line.
-- **Typography.** Bricolage Grotesque, Outfit and Fira Code.
-- **Mobile friendly.** Touch to ride, full-screen panels on phones, and a compact departures board.
-- **Deep links.** Each station has its own link, for example `/#works` or `/#terminus`.
-- **Accessible.** Keyboard controls work everywhere, and the page respects your system's reduced-motion setting.
+- **Fully 3D solar system.** Six procedurally textured planets with atmospheres, a gas giant with rings, an asteroid belt, nebulae, a sun, thousands of stars, and hyperspace streaks on long jumps.
+- **Built from real data.** The number of satellites, station modules, moons and crystals comes straight from the data files.
+- **Day / night mode.** The sun/moon button switches between deep space and a bright, sky-blue daytime look. Your choice is remembered.
+- **Typography.** Unbounded, Space Grotesk and JetBrains Mono.
+- **Mobile friendly.** Touch to fly, full-screen panels on phones, and a compact mission control.
+- **Deep links.** Each planet has its own link, for example `/#works` or `/#terminus`.
+- **Accessible.** Keyboard controls work everywhere, and the page respects your system's reduced-motion setting (no warp, instant jumps).
 - **Fallback page.** Browsers without WebGL get a standard scrolling page at `/classic`.
+- **Also on board.** The earlier 3D metro ride, *The Lohith Line*, still runs at `/railway`.
 - **Contact form.** Messages are sent with EmailJS.
-- **Fast and safe.** Three.js only loads on the home page, and all text in the 3D world is drawn locally, so the page works under a strict Content Security Policy.
+- **Fast and safe.** Three.js only loads on the 3D pages, and every texture is drawn locally on canvases, so the page works under a strict Content Security Policy.
 - **SEO.** Optimised with React Helmet.
 
 ---
@@ -80,22 +81,21 @@ Built with **React**, **Three.js** (through React Three Fiber) and **Vite**.
 
 ```text
 src/
-├── transit/                 # 3D metro experience (home page "/")
-│   ├── TransitHome.jsx      # page shell: input, theme, phases, panels
-│   ├── stations.js          # station list, colours and positions on the line
-│   ├── rig.js               # shared train/camera state and travel helpers
-│   ├── transit.css          # design system (day + night themes)
+├── space/                   # 3D space flight (home page "/")
+│   ├── SpaceHome.jsx        # page shell: input, theme, phases, panels
+│   ├── planets.js           # planet list, colours and positions
+│   ├── rig.js               # shared ship/camera state and travel helpers
+│   ├── space.css            # design system (day + night themes)
 │   ├── scene/
-│   │   ├── World.jsx        # tunnel, stations, entrance, camera rig
-│   │   ├── textures.js      # signs, posters and tiles drawn on canvases
-│   │   └── posters.js       # poster content built from the data files
+│   │   ├── Universe.jsx     # stars, nebulae, planets, moons, stations, camera rig
+│   │   └── textures.js      # planet surfaces, rings and signs drawn on canvases
 │   └── ui/
-│       ├── Departures.jsx   # split-flap departures board (entrance)
-│       ├── Hud.jsx          # top bar, speed, clock, line map
-│       ├── StationPanel.jsx # slide-in panel for each station
-│       ├── sections.jsx     # content of each station
-│       └── ThemeToggle.jsx  # day / night switch
+│       ├── MissionControl.jsx # launch console and countdown
+│       ├── Hud.jsx          # top bar, velocity, clock, star chart
+│       ├── PlanetPanel.jsx  # slide-in panel for each planet
+│       └── sections.jsx     # content of each planet
 │
+├── transit/                 # 3D metro ride ("/railway")
 ├── data/                    # skills, experience, projects, education, certs, socials
 ├── components/              # fallback page and shared components
 ├── pages/                   # project case studies, résumé, etc.
@@ -106,7 +106,7 @@ src/
 └── main.jsx
 ```
 
-All content comes from the files in `src/data/` (plus `heroData` and `aboutData` in `src/components`). Edit those files and both the 3D ride and the fallback page update.
+All content comes from the files in `src/data/` (plus `heroData` and `aboutData` in `src/components`). Edit those files and the space flight, the railway and the fallback page all update.
 
 ---
 
@@ -114,8 +114,9 @@ All content comes from the files in `src/data/` (plus `heroData` and `aboutData`
 
 | Route | Page |
 |-------|------|
-| `/` | The Lohith Line (3D experience) |
-| `/#<station>` | Opens a station directly, e.g. `/#works` |
+| `/` | The Lohith Voyage (3D space flight) |
+| `/#<planet>` | Flies straight to a planet, e.g. `/#works` |
+| `/railway` | The Lohith Line (3D metro ride) |
 | `/projects/:id` | Project case study |
 | `/resume` | Résumé |
 | `/classic` | Fallback page for browsers without WebGL |

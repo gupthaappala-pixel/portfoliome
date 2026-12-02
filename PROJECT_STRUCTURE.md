@@ -2,7 +2,7 @@
 
 This document gives the installation steps, dependencies and full file tree for this portfolio.
 
-The home page (`/`) is **The Lohith Line**, a 3D metro ride built with Three.js and React Three Fiber (`src/transit/`). The original scrolling page is kept at `/classic` as a fallback for browsers without WebGL.
+The home page (`/`) is **The Lohith Voyage**, a 3D space flight past six planets built with Three.js and React Three Fiber (`src/space/`). The earlier 3D metro ride, **The Lohith Line** (`src/transit/`), runs at `/railway`. The original scrolling page is kept at `/classic` as a fallback for browsers without WebGL.
 
 ---
 
@@ -121,7 +121,20 @@ portfolio/
     ├── index.css
     ├── main.jsx
     ├── routes.jsx
-    ├── transit/                      # 3D metro experience — home page "/"
+    ├── space/                        # 3D space flight — home page "/"
+    │   ├── SpaceHome.jsx             # page shell: input, day/night theme, phases, panels
+    │   ├── planets.js                # 6 planets: ids, names, colours, sizes, positions
+    │   ├── rig.js                    # shared ship/camera state + flight helpers
+    │   ├── space.css                 # "sp-" design system, day + night themes
+    │   ├── scene/
+    │   │   ├── Universe.jsx          # stars, warp, nebulae, sun, asteroids, planets, camera rig
+    │   │   └── textures.js           # canvas-drawn planet surfaces, rings, glows and signs
+    │   └── ui/
+    │       ├── MissionControl.jsx    # launch console + 3-2-1 countdown
+    │       ├── Hud.jsx               # top bar, velocity, mission clock, star chart
+    │       ├── PlanetPanel.jsx       # slide-in panel per planet
+    │       └── sections.jsx          # content of each planet
+    ├── transit/                      # 3D metro ride — "/railway"
     │   ├── TransitHome.jsx           # page shell: input, day/night theme, phases, panels
     │   ├── stations.js               # 6 stations: ids, names, colours, positions
     │   ├── rig.js                    # shared train/camera state + travel helpers
@@ -295,15 +308,19 @@ portfolio/
 
 ## 4. Key Component Architecture Summary
 
-### The Lohith Line (home page `/`)
+### The Lohith Voyage (home page `/`)
 
-1. **`App.jsx`**: On `/` it lazy-loads `transit/TransitHome` full-screen, without the site layout. Every other route uses the original `Layout` and `routes.jsx`.
-2. **`TransitHome.jsx`**: Runs the two phases (departures board → ride). It handles wheel, touch and keyboard input, stores the day/night theme in `localStorage` under `portfolio-theme` (shared with the classic site), syncs the open station to the URL hash (`/#works`), and redirects to `/classic` when WebGL is unavailable.
-3. **`rig.js`**: A plain mutable object that both the 3D camera (`useFrame`) and the HUD (`requestAnimationFrame`) read every frame, so the ride never triggers React re-renders.
-4. **`scene/World.jsx`**: Builds the tunnel (ribs, sleepers and light strips are instanced meshes), six station halls with signs, posters, benches and lamps, the sliding entrance doors and the hero board. Material colours, fog and lights switch between the `night` and `day` palettes.
-5. **`scene/textures.js`**: Draws all text in the 3D world on 2D canvases using the site fonts, so no font CDN or web workers are needed and the strict CSP in `vercel.json` is respected.
-6. **`ui/StationPanel.jsx` + `ui/sections.jsx`**: The content of each station, read from `src/data`. It includes project tickets linking to `/projects/:id` and the EmailJS contact form.
-7. **Fonts / colours**: Bricolage Grotesque (display), Outfit (body), Fira Code (mono). Sunset-pastel palette: night `#160F1E`, paper `#FFF1E6`, ink `#2A1B33`. Station lines are coral, apricot, mint, sky, lavender and rose.
+1. **`App.jsx`**: On `/` it lazy-loads `space/SpaceHome` and on `/railway` it lazy-loads `transit/TransitHome`, both full-screen without the site layout. Every other route uses the original `Layout` and `routes.jsx`.
+2. **`SpaceHome.jsx`**: Runs the two phases (mission control → flight). It handles wheel, touch and keyboard input, stores the day/night theme in `localStorage` under `portfolio-theme` (shared with the other pages), syncs the orbited planet to the URL hash (`/#works`), follows hash changes, and redirects to `/classic` when WebGL is unavailable.
+3. **`rig.js`**: A plain mutable `ship` object that both the 3D camera (`useFrame`) and the HUD (`requestAnimationFrame`) read every frame, so the flight never triggers React re-renders. `flyTo` turns on hyperspace for long jumps.
+4. **`scene/Universe.jsx`**: Builds the starfield, warp streaks, nebulae, sun, asteroid belt (instanced) and six planets with fresnel atmospheres. Each planet's satellites are generated from `src/data`: a skill ring on Stack Major, one station module per job on Career Prime, one satellite per project around The Forge, moons and crystals for degrees and certificates around Academia. Fog, lights and backdrop switch between the `night` and `day` looks.
+5. **`scene/textures.js`**: Draws every planet surface (seamless noise), ring, glow and sign on 2D canvases using the site fonts, so no texture files, font CDN or web workers are needed and the strict CSP in `vercel.json` is respected.
+6. **`ui/PlanetPanel.jsx` + `ui/sections.jsx`**: The content of each planet, read from `src/data`. It includes expandable project dossiers linking to `/projects/:id` and the EmailJS contact form.
+7. **Fonts / colours**: Unbounded (display), Space Grotesk (body), JetBrains Mono (mono). Night space `#04050D`, day sky `#9FB9F0`. Planet colours: cyan, amber, coral, violet, mint and pink.
+
+### The Lohith Line (`/railway`)
+
+The earlier metro ride in `src/transit/` (departures board, tunnel, six stations). It uses the same data files and theme setting.
 
 ### Classic site (`/classic`) and other pages
 
