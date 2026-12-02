@@ -1,10 +1,10 @@
-// Day / night switch for the ride. Shares the "portfolio-theme" setting with the rest of the site.
+// Day / night switch for the voyage. Shares the "portfolio-theme" setting with the rest of the site.
 export default function ThemeToggle({ theme, onToggle }) {
   const day = theme === "day";
   return (
     <button
       type="button"
-      className="lx-theme"
+      className="sp-theme"
       onClick={onToggle}
       aria-label={day ? "Switch to night mode" : "Switch to day mode"}
       aria-pressed={day}

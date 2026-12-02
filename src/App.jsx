@@ -4,12 +4,10 @@ import AppRoutes from "./routes";
 import Layout from "./components/layout/Layout/Layout";
 
 // "/"        → The Lohith Voyage: 3D space flight past six planets (home page)
-// "/railway" → The Lohith Line: the earlier 3D metro ride
 // Every other route (incl. /classic) keeps the original layout.
 const SpaceHome = lazy(() => import("./space/SpaceHome"));
-const TransitHome = lazy(() => import("./transit/TransitHome"));
 
-const IMMERSIVE = { "/": SpaceHome, "/railway": TransitHome };
+const IMMERSIVE = { "/": SpaceHome };
 
 function App() {
   const { pathname } = useLocation();

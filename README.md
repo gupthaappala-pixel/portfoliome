@@ -47,9 +47,8 @@ Built with **React**, **Three.js** (through React Three Fiber) and **Vite**. Eve
 - **Deep links.** Each planet has its own link, for example `/#works` or `/#terminus`.
 - **Accessible.** Keyboard controls work everywhere, and the page respects your system's reduced-motion setting (no warp, instant jumps).
 - **Fallback page.** Browsers without WebGL get a standard scrolling page at `/classic`.
-- **Also on board.** The earlier 3D metro ride, *The Lohith Line*, still runs at `/railway`.
 - **Contact form.** Messages are sent with EmailJS.
-- **Fast and safe.** Three.js only loads on the 3D pages, and every texture is drawn locally on canvases, so the page works under a strict Content Security Policy.
+- **Fast and safe.** Three.js only loads on the home page, and every texture is drawn locally on canvases, so the page works under a strict Content Security Policy.
 - **SEO.** Optimised with React Helmet.
 
 ---
@@ -93,9 +92,9 @@ src/
 │       ├── MissionControl.jsx # launch console and countdown
 │       ├── Hud.jsx          # top bar, velocity, clock, star chart
 │       ├── PlanetPanel.jsx  # slide-in panel for each planet
-│       └── sections.jsx     # content of each planet
+│       ├── sections.jsx     # content of each planet
+│       └── ThemeToggle.jsx  # day / night switch
 │
-├── transit/                 # 3D metro ride ("/railway")
 ├── data/                    # skills, experience, projects, education, certs, socials
 ├── components/              # fallback page and shared components
 ├── pages/                   # project case studies, résumé, etc.
@@ -106,7 +105,7 @@ src/
 └── main.jsx
 ```
 
-All content comes from the files in `src/data/` (plus `heroData` and `aboutData` in `src/components`). Edit those files and the space flight, the railway and the fallback page all update.
+All content comes from the files in `src/data/` (plus `heroData` and `aboutData` in `src/components`). Edit those files and both the space flight and the fallback page update.
 
 ---
 
@@ -116,7 +115,6 @@ All content comes from the files in `src/data/` (plus `heroData` and `aboutData`
 |-------|------|
 | `/` | The Lohith Voyage (3D space flight) |
 | `/#<planet>` | Flies straight to a planet, e.g. `/#works` |
-| `/railway` | The Lohith Line (3D metro ride) |
 | `/projects/:id` | Project case study |
 | `/resume` | Résumé |
 | `/classic` | Fallback page for browsers without WebGL |

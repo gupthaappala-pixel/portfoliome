@@ -2,7 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react
 import { Navigate } from "react-router-dom";
 import { Canvas } from "@react-three/fiber";
 import { HomeSEO } from "../seo";
-import ThemeToggle from "../transit/ui/ThemeToggle";
+import ThemeToggle from "./ui/ThemeToggle";
 import { PLANETS, RIDE_START_Z, LAUNCH_Z, planetById } from "./planets";
 import { ship, resetShip, nudge, flyTo, nearestPlanet } from "./rig";
 import MissionControl from "./ui/MissionControl";

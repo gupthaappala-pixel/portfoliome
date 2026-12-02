@@ -78,16 +78,16 @@
 .sp-link { color: var(--accent-2); font: 600 0.8rem var(--f-body); text-decoration: none; white-space: nowrap; }
 .sp-link:hover { text-decoration: underline; }
 
-/* day / night switch (component shared with the railway style) */
-.sp .lx-theme {
+/* day / night switch  */
+.sp .sp-theme {
   display: inline-grid; place-items: center; flex: none;
   width: 2.3rem; height: 2.3rem; border-radius: 50%;
   border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer;
   transition: transform 0.25s ease, border-color 0.2s ease;
 }
-.sp .lx-theme:hover { transform: rotate(-18deg); border-color: var(--accent-2); }
-.sp .lx-theme svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.sp .lx-theme svg circle, .sp .lx-theme svg path:only-child { fill: currentColor; }
+.sp .sp-theme:hover { transform: rotate(-18deg); border-color: var(--accent-2); }
+.sp .sp-theme svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sp .sp-theme svg circle, .sp .sp-theme svg path:only-child { fill: currentColor; }
 
 /* ═════════════ mission control (launch screen) ═════════════ */
 .sp-mc {
@@ -458,7 +458,7 @@
   .sp-top__right { gap: 0.4rem; }
   .sp-top .sp-pill { padding: 0.35rem 0.7rem; font-size: 0.72rem; }
   .sp-brand strong { font-size: 0.85rem; }
-  .sp .lx-theme { width: 2rem; height: 2rem; }
+  .sp .sp-theme { width: 2rem; height: 2rem; }
   .sp-logo { width: 1.8rem; height: 1.8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
